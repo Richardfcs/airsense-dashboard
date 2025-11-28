@@ -1,0 +1,8 @@
+streamlit
+pymongo
+pandas
+plotly
+pyotp
+qrcode
+paho-mqtt
+streamlit-autorefresh

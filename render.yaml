@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: airsense-dashboard
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # O comando abaixo diz ao Streamlit para usar a porta que o Render liberar ($PORT)
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.13
+      - key: MONGO_URI
+        sync: false  # 'false' significa que você vai digitar a senha no site do Render, não aqui.
