@@ -136,18 +136,23 @@ if 'username' not in st.session_state:
     st.session_state.username = ""
 
 def login_page():
-    # Centralizando
+    # Centralizando na tela (coluna do meio ocupa 50% da largura, laterais 25%)
     col1, col2, col3 = st.columns([1, 2, 1])
     
     with col2:
-        # --- ALTERAÇÃO AQUI ---
-        # Removido o título em texto e adicionado a imagem
-        try:
-            st.image("logo.png", use_container_width=True)
-        except Exception:
-            # Fallback caso a imagem não carregue
-            st.markdown("<div style='text-align: center;'><h1>🍃 AirSense IoT</h1></div>", unsafe_allow_html=True)
-            st.warning("Imagem 'logo.png' não encontrada. Verifique o arquivo.")
+        # --- LÓGICA DE REDIMENSIONAMENTO DA LOGO (1/3) ---
+        # Criamos 3 sub-colunas iguais dentro da coluna de login.
+        # A imagem ficará apenas na coluna do meio.
+        c_esq, c_meio, c_dir = st.columns([1, 1, 1])
+        
+        with c_meio:
+            try:
+                st.image("logo.png", use_container_width=True)
+            except Exception:
+                # Fallback caso a imagem não carregue
+                st.warning("Logo não encontrada")
+                st.markdown("<h1 style='text-align: center;'>🍃 AirSense IoT</h1>", unsafe_allow_html=True)
+        # -------------------------------------------------
         
         st.info("Sistema de Monitoramento Inteligente da Qualidade do Ar")
         
