@@ -19,7 +19,7 @@ MONGO_URI = os.getenv("MONGO_URI")
 if not MONGO_URI:
     st.error("ERRO CRÍTICO: A variável de ambiente 'MONGO_URI' não foi configurada no Render!")
     st.stop()
-
+    
 DB_NAME = "airsense_iot_db"
 
 st.set_page_config(
@@ -140,8 +140,16 @@ def login_page():
     col1, col2, col3 = st.columns([1, 2, 1])
     
     with col2:
-        st.markdown("<div style='text-align: center;'><h1>🍃 AirSense IoT</h1></div>", unsafe_allow_html=True)
-        st.info("Sistema de Monitoramento de Segurança e Conforto")
+        # --- ALTERAÇÃO AQUI ---
+        # Removido o título em texto e adicionado a imagem
+        try:
+            st.image("logo.png", use_container_width=True)
+        except Exception:
+            # Fallback caso a imagem não carregue
+            st.markdown("<div style='text-align: center;'><h1>🍃 AirSense IoT</h1></div>", unsafe_allow_html=True)
+            st.warning("Imagem 'logo.png' não encontrada. Verifique o arquivo.")
+        
+        st.info("Sistema de Monitoramento Inteligente da Qualidade do Ar")
         
         tab_login, tab_registro = st.tabs(["🔐 Acessar", "📝 Criar Conta"])
         
